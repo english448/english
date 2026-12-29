@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موقع مدرس اللغة الإنجليزية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a href="#home" class="logo">المنصة الرقمية لتعلم اللغة <span lang="en">English</span></a>
+    <button class="menu-btn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="#home">الرئيسية</a>
+      <a href="#courses">الكورسات</a>
+      <a href="#exercises">التمارين</a>
+      <a href="#achievements">الإنجازات</a>
+      <a href="login.html" class="btn">دخول الطالب</a>
+    </nav>
+  </header>
+
+  <main id="home" class="hero">
+    <div>
+      <h1>اتكلم إنجليزي <mark>بثقة</mark></h1>
+      <p>دروس واضحة، تمارين تفاعلية، ومتابعة لمستواك خطوة بخطوة.</p>
+      <a href="#courses" class="btn">تصفّح الكورسات</a>
+      <a href="https://wa.me/249968628181" class="btn btn-wa" target="_blank" rel="noopener">راسلني واتساب</a>
+    </div>
+    <img class="teacher-photo" src="images/teacher.jpg" alt="صورة المدرس">
+  </main>
+  <section class="stats">
+  <div><strong>+500</strong><span>طالب وطالبة</span></div>
+  <div><strong>+120</strong><span>درس</span></div>
+  <div><strong>+4</strong><span>سنوات خبرة</span></div>
+</section>
+<section class="section">
+  <h2>جديدنا</h2>
+  <div class="news">
+    <article class="box">
+      <small>ديسمبر 2026</small>
+      <h3>كورس محادثة جديد</h3>
+      <p>التسجيل مفتوح، راسلنا بالواتساب.</p>
+    </article>
+    <article class="box honor">
+      <h3>🏆 أوائل الامتحان</h3>
+      <ol>
+        <li>الطالب الأول: 20/20</li>
+        <li>الطالبة الثانية: 19/20</li>
+        <li>الطالب الثالث: 18/20</li>
+      </ol>
+    </article>
+  </div>
+</section>
+<section id="courses" class="section">
+  <h2>دروس مجانية</h2>
+  <input class="search" type="search" placeholder="ابحث عن درس..." aria-label="ابحث عن درس">
+  <div class="pills filters"></div>
+  <p class="done-count"></p>
+  <progress class="done-bar" value="0"></progress>
+  <div class="lessons"></div>
+</section>
+<section class="section levels">
+  <h2>إنت وين في الإنجليزي؟</h2>
+  <div class="pills level-pills">
+    <button data-text="نبدأ من الحروف والنطق والجمل البسيطة." class="active">مبتدئ</button>
+    <button data-text="نركّز على القواعد وتكوين الجمل والمحادثة اليومية.">متوسط</button>
+    <button data-text="نطوّر الطلاقة والكتابة والاستماع المتقدم.">متقدم</button>
+  </div>
+  <p class="level-text">نبدأ من الحروف والنطق والجمل البسيطة.</p>
+  <a class="btn level-link" target="_blank" rel="noopener">اسأل عن كورس مستواك</a>
+</section>
+<section id="achievements" class="section">
+  <h2>الشهادات والإنجازات</h2>
+  <div class="certs">
+  <img class="cert" src="images/cert1.jpg" alt="الأستاذ يحمل الشهادة الأولى" tabindex="0">
+  <img class="cert" src="images/cert2.jpg" alt="الأستاذ يحمل الشهادة الثانية" tabindex="0">
+  <img class="cert" src="images/cert3.jpg" alt="الأستاذ يحمل الشهادة الثالثة" tabindex="0">
+  <img class="cert" src="images/cert4.jpg" alt="الأستاذ يحمل الشهادة الرابعة" tabindex="0">
+</div>
+</section>
+
+<dialog class="lightbox">
+  <img src="" alt="">
+  <form method="dialog"><button class="btn">إغلاق</button></form>
+</dialog>
+  <script src="script.js"></script>
+</body>
+</html>
