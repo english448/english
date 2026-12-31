@@ -1,95 +1,237 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>الأستاذ (محمد ربيع ) | دروس اللغة الإنجليزية</title>
-<meta name="description" content="دروس وكورسات اللغة الإنجليزية مع الأستاذ (محمد ربيع): تمارين تفاعلية ومتابعة لمستواك.">
-<meta property="og:title" content="الأستاذ (محمد) | دروس اللغة الإنجليزية">
-<meta property="og:description" content="كورسات وتمارين تفاعلية لتعلم الإنجليزية بثقة.">
-<meta property="og:image" content="https://english448.github.io/english/images/teacher.jpg">
-<meta property="og:url" content="https://english448.github.io/english/">
-<meta property="og:type" content="website">
-  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبذة تعريفية </title>
+<meta name="description" content="كورسات ومجموعات لتعلم اللغة الإنجليزية.">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Readex Pro",Tahoma,sans-serif;background:#070b24;color:#fff;line-height:1.8;overflow-x:hidden;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:70px 6%}
+h1{font-size:clamp(3rem,13vw,8rem);line-height:1.2}
+h2{font-size:clamp(1.8rem,6vw,3.2rem)}
+.glow{background:linear-gradient(90deg,#ffd447,#ff6b9d,#6ee7ff,#ffd447);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite;direction:ltr}
+@keyframes flow{to{background-position:300%}}
+#word{display:inline-block;transition:.4s}
+#word.out{opacity:0;transform:rotateX(90deg) scale(.6)}
+.bar{position:fixed;top:0;right:0;height:4px;width:0;background:#ffd447;z-index:9}
+button,.btn{font:inherit;color:#fff;background:#ffffff14;border:1px solid #ffffff55;border-radius:99px;padding:10px 26px;cursor:pointer;text-decoration:none;backdrop-filter:blur(6px);transition:.25s}
+button:hover,.btn:hover,button.on{background:#ffd447;color:#070b24;transform:translateY(-4px)}
+#play{position:fixed;bottom:16px;left:16px;z-index:9;background:#2f4bd6}
+.photo{width:min(300px,75vw);aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 30px 30px;box-shadow:0 0 70px #6ee7ff66;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px) rotate(1.5deg)}}
+.story{min-height:220vh;display:block;padding:0 8%}
+.story p{position:sticky;top:30vh;font-size:clamp(1.6rem,5vw,3rem);max-width:900px;margin:auto}
+.story span{opacity:.12;transition:.4s}
+.story span.lit{opacity:1}
+.ring{width:100%;height:360px;perspective:1000px;touch-action:pan-y;cursor:grab}
+.spin{position:relative;width:190px;height:260px;margin:40px auto;transform-style:preserve-3d}
+.spin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;border:2px solid #fff8;cursor:zoom-in}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.cards button{border-radius:24px;padding:24px;min-width:220px;animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotateY(60deg)}}
+dialog{margin:auto;border:0;background:none}
+dialog::backdrop{background:#000d}
+dialog img{max-width:90vw;max-height:88vh;border-radius:14px}
+.reveal>*{opacity:0;transform:translateY(60px) scale(.95);transition:opacity .8s,transform .8s}
+.reveal.show>*{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <header class="header">
-    <a href="#home" class="logo">المنصة الرقمية لتعلم اللغة <span lang="en">English</span></a>
-    <button class="menu-btn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
-    <nav class="nav">
-      <a href="#home">الرئيسية</a>
-      <a href="#courses">الكورسات</a>
-      <a href="#exercises">التمارين</a>
-      <a href="#achievements">الإنجازات</a>
-      <a href="login.html" class="btn">دخول الطالب</a>
-    </nav>
-  </header>
+<canvas></canvas>
+<div class="bar"></div>
+<button id="play">▶ شاهد الصفحة كفيلم</button>
 
-  <main id="home" class="hero">
-    <div>
-      <h1>اتكلم إنجليزي <mark>بثقة</mark></h1>
-      <p>دروس واضحة، تمارين تفاعلية، ومتابعة لمستواك خطوة بخطوة.</p>
-      <a href="#courses" class="btn">تصفّح الكورسات</a>
-      <a href="https://wa.me/249968628181" class="btn btn-wa" target="_blank" rel="noopener">راسلني واتساب</a>
-    </div>
-    <img class="teacher-photo" src="images/teacher.jpg" alt="صورة المدرس">
-  </main>
-  <section class="stats">
-  <div><strong>+500</strong><span>طالب وطالبة</span></div>
-  <div><strong>+120</strong><span>درس</span></div>
-  <div><strong>+4</strong><span>سنوات خبرة</span></div>
-</section>
-<section class="section">
-  <h2>جديدنا</h2>
-  <div class="news">
-    <article class="box">
-      <small>ديسمبر 2027</small>
-      <h3>كورس محادثة جديد</h3>
-      <p>التسجيل مفتوح، راسلنا بالواتساب.</p>
-    </article>
-    <article class="box honor">
-      <h3>🏆 أوائل الامتحان</h3>
-      <ol>
-        <li>الطالب الأول: 20/20</li>
-        <li>الطالبة الثانية: 19/20</li>
-        <li>الطالب الثالث: 18/20</li>
-      </ol>
-    </article>
-  </div>
-</section>
-<section id="courses" class="section">
-  <h2>دروس مجانية</h2>
-  <input class="search" type="search" placeholder="ابحث عن درس..." aria-label="ابحث عن درس">
-  <div class="pills filters"></div>
-  <p class="done-count"></p>
-  <progress class="done-bar" value="0"></progress>
-  <div class="lessons"></div>
-</section>
-<section class="section levels">
-  <h2>إنت وين في الإنجليزي؟</h2>
-  <div class="pills level-pills">
-    <button data-text="نبدأ من الحروف والنطق والجمل البسيطة." class="active">مبتدئ</button>
-    <button data-text="نركّز على القواعد وتكوين الجمل والمحادثة اليومية.">متوسط</button>
-    <button data-text="نطوّر الطلاقة والكتابة والاستماع المتقدم.">متقدم</button>
-  </div>
-  <p class="level-text">نبدأ من الحروف والنطق والجمل البسيطة.</p>
-  <a class="btn level-link" target="_blank" rel="noopener">اسأل عن كورس مستواك</a>
-</section>
-<section id="achievements" class="section">
-  <h2>الشهادات والإنجازات</h2>
-  <div class="certs">
-    <img class="cert" src="images/cert1.jpeg" alt="الأستاذ يحمل الشهادة الثانية" tabindex="0">
-  <img class="cert" src="images/cert2.jpg" alt="الأستاذ يحمل الشهادة الثانية" tabindex="0">
-  <img class="cert" src="images/cert3.jpg" alt="الأستاذ يحمل الشهادة الثالثة" tabindex="0">
-  <img class="cert" src="images/cert4.jpg" alt="الأستاذ يحمل الشهادة الرابعة" tabindex="0">
-</div>
+<section>
+  <img class="photo" src="images/teacher.jpg" alt="صورة الأستاذ">
+  <h2 id="name"></h2>
+  <h1 class="glow"><span id="word">Speak</span></h1>
+  <p>اسحب أصبعك على الشاشة والعب مع الحروف ✨</p>
 </section>
 
-<dialog class="lightbox">
-  <img src="" alt="">
-  <form method="dialog"><button class="btn">إغلاق</button></form>
-</dialog>
-  <script src="script.js"></script>
+<section class="story"><p id="bio"></p></section>
+
+<section class="reveal">
+  <h2>من مسيرتي</h2>
+  <div class="ring"><div class="spin"></div></div>
+  <p>اسحب لتدوّر الصور، واضغط لتكبيرها</p>
+</section>
+
+<section class="reveal">
+  <h2>الكورسات والمجموعات</h2>
+  <div class="row" id="tabs"></div>
+  <p id="about"></p>
+  <div class="row cards" id="groups"></div>
+  <a class="btn" id="join" target="_blank" rel="noopener">سجّل بالواتساب</a>
+</section>
+
+<section class="reveal">
+  <h2>تحدّي: رتّب الجملة</h2>
+  <p id="score">نقاطك: 0</p>
+  <div class="row" id="answer" dir="ltr"></div>
+  <div class="row" id="words" dir="ltr"></div>
+  <p id="result" role="status">اضغط الكلمات بالترتيب الصحيح</p>
+</section>
+
+<dialog><img src="" alt="صورة مكبرة"></dialog>
+
+<script>
+// ===== عدّل بيانات أخوك هنا =====
+const NAME = 'الدكتور محمد ربيع ';
+const BIO = 'طالب طب ومدرّس لغة إنجليزية بخبرة تزيد على 4 سنوات، سنتان أونلاين وسنتان أوفلاين. هدفي أن تتكلم الإنجليزية بثقة، من الحروف الأولى حتى الاحتراف';
+const PHONE = '249968628181';
+const PHOTOS = ['cert1.jpg', 'cert2.jpg', 'cert3.jpg', 'cert4.jpg'];
+const COURSES = {
+  'مبتدئ': ['الحروف والنطق والجمل البسيطة', [['المجموعة أ', 'السبت والاثنين 6م'], ['المجموعة ب', 'الأحد والثلاثاء 8م']]],
+  'متوسط': ['القواعد والمحادثة اليومية', [['المجموعة أ', 'الاثنين والأربعاء 7م']]],
+  'متقدم': ['الطلاقة والكتابة والاستماع', [['المجموعة أ', 'الخميس والجمعة 8م']]]
+};
+const SENTENCES = ['I love learning English', 'She goes to school every day', 'They are playing football now', 'What did you do yesterday', 'Practice makes a big difference'];
+// =================================
+
+const $ = s => document.querySelector(s);
+const make = (parent, tag, text) => { const el = document.createElement(tag); el.textContent = text; parent.append(el); return el; };
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#name').textContent = NAME;
+
+// الحروف الطائرة
+const canvas = $('canvas'), ctx = canvas.getContext('2d');
+let W, H, mouse = { x: -999, y: -999 };
+const resize = () => { W = canvas.width = innerWidth; H = canvas.height = innerHeight; };
+resize(); addEventListener('resize', resize);
+const letter = (x, y, speed, life) => ({
+  x, y, life,
+  vx: (Math.random() - .5) * speed, vy: (Math.random() - .5) * speed,
+  c: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[Math.random() * 26 | 0],
+  s: 10 + Math.random() * 24, h: Math.random() * 360
+});
+let letters = Array.from({ length: innerWidth < 700 ? 40 : 90 }, () => letter(Math.random() * innerWidth, Math.random() * innerHeight, .7, Infinity));
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  letters = letters.filter(p => --p.life > 0);
+  letters.forEach(p => {
+    const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+    if (d < 130 && d > 0) { p.x += dx / d * 3; p.y += dy / d * 3; }
+    p.x = (p.x + p.vx + W) % W; p.y = (p.y + p.vy + H) % H;
+    ctx.font = `700 ${p.s}px sans-serif`;
+    ctx.fillStyle = `hsla(${p.h},90%,70%,.45)`;
+    ctx.fillText(p.c, p.x, p.y);
+  });
+  if (!calm) requestAnimationFrame(draw);
+}
+draw();
+addEventListener('pointermove', e => mouse = { x: e.clientX, y: e.clientY });
+addEventListener('pointerdown', e => { if (!calm) for (let i = 0; i < 14; i++) letters.push(letter(e.clientX, e.clientY, 9, 60)); });
+
+// الكلمة المتغيرة
+const hero = ['Speak', 'Read', 'Write', 'Dream', 'Shine'];
+let n = 0;
+if (!calm) setInterval(() => {
+  $('#word').classList.add('out');
+  setTimeout(() => { $('#word').textContent = hero[++n % hero.length]; $('#word').classList.remove('out'); }, 400);
+}, 2500);
+
+// النبذة تضيء مع التمرير
+const spans = BIO.split(' ').map(w => { const s = make($('#bio'), 'span', w); $('#bio').append(' '); return s; });
+function onScroll() {
+  $('.bar').style.width = scrollY / (document.documentElement.scrollHeight - innerHeight) * 100 + '%';
+  const r = $('.story').getBoundingClientRect();
+  const p = (innerHeight * .6 - r.top) / (r.height - innerHeight * .5);
+  spans.forEach((s, i) => s.classList.toggle('lit', i / spans.length < p));
+}
+addEventListener('scroll', onScroll); onScroll();
+
+// معرض الصور الدوّار
+const spin = $('.spin');
+let angle = 0, startX = null, moved = 0;
+PHOTOS.forEach((file, i) => {
+  const img = make(spin, 'img', '');
+  img.alt = 'صورة الأستاذ مع شهادة';
+  img.draggable = false;
+  img.style.transform = `rotateY(${i * 360 / PHOTOS.length}deg) translateZ(190px)`;
+  img.onerror = () => img.remove();
+  img.src = 'images/' + file;
+});
+$('.ring').onpointerdown = e => { startX = e.clientX; moved = 0; };
+addEventListener('pointermove', e => {
+  if (startX === null) return;
+  angle += (e.clientX - startX) * .4; moved += Math.abs(e.clientX - startX); startX = e.clientX;
+});
+addEventListener('pointerup', () => startX = null);
+addEventListener('pointercancel', () => startX = null);
+$('.ring').onclick = e => {
+  if (moved < 8 && e.target.tagName === 'IMG') { $('dialog img').src = e.target.src; $('dialog').showModal(); }
+};
+$('dialog').onclick = () => $('dialog').close();
+(function turn() {
+  if (startX === null && !calm) angle += .25;
+  spin.style.transform = `rotateY(${angle}deg)`;
+  requestAnimationFrame(turn);
+})();
+
+// الكورسات
+const link = t => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+const select = el => [...el.parentNode.children].forEach(x => x.classList.toggle('on', x === el));
+Object.entries(COURSES).forEach(([level, [about, groups]], i) => {
+  const tab = make($('#tabs'), 'button', level);
+  tab.onclick = () => {
+    select(tab);
+    $('#about').textContent = about;
+    $('#groups').textContent = '';
+    $('#join').href = link(`داير أسجل في مستوى ${level}`);
+    groups.forEach(([name, time]) => {
+      const card = make($('#groups'), 'button', `${name} | ${time}`);
+      card.onclick = () => { select(card); $('#join').href = link(`داير أسجل في ${level}، ${name} (${time})`); };
+    });
+  };
+  if (!i) tab.click();
+});
+
+// لعبة ترتيب الجملة
+let round = 0, score = 0;
+function play() {
+  const target = SENTENCES[round % SENTENCES.length];
+  const parts = target.split(' ');
+  $('#answer').textContent = $('#words').textContent = '';
+  let next = 0;
+  parts.map(w => [Math.random(), w]).sort((a, b) => a[0] - b[0]).forEach(([, w]) => {
+    const b = make($('#words'), 'button', w);
+    b.onclick = () => {
+      if (w !== parts[next]) { $('#result').textContent = 'حاول تاني 💪'; return; }
+      next++; $('#answer').append(b); b.disabled = true; b.classList.add('on');
+      $('#result').textContent = 'صح!';
+      if (next === parts.length) {
+        $('#score').textContent = 'نقاطك: ' + (++score);
+        $('#result').textContent = 'ممتاز 🎉';
+        round++; setTimeout(play, 1500);
+      }
+    };
+  });
+}
+play();
+
+// ظهور الأقسام
+const seen = new IntersectionObserver(list => list.forEach(e => e.isIntersecting && e.target.classList.add('show')), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(s => seen.observe(s));
+
+// وضع الفيلم: تمرير تلقائي
+let film = null;
+const stop = () => { clearInterval(film); film = null; $('#play').textContent = '▶ شاهد الصفحة كفيلم'; };
+$('#play').onclick = () => {
+  if (film) return stop();
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 5) scrollTo(0, 0);
+  $('#play').textContent = '⏸ إيقاف';
+  film = setInterval(() => {
+    scrollBy(0, 2);
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 5) stop();
+  }, 20);
+};
+addEventListener('wheel', stop);
+addEventListener('touchstart', e => { if (e.target.id !== 'play') stop(); });
+</script>
 </body>
 </html>
